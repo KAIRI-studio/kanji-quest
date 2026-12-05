@@ -1527,10 +1527,10 @@ a.title-guide:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 <section id="nameScreen" aria-label="なまえへんこう">
   <div class="name-panel">
     <h2 class="name-title">なまえへんこう</h2>
-    <p class="name-help">ランキングにつかう<br>なまえをきめよう！</p>
+    <p class="name-help" id="namePrivacy">ランキングで みんなに 見える なまえだよ。<br>ほんとうの なまえや 学校の なまえは 入れないでね。</p>
     <div class="current-name-box">いまの なまえ<strong id="currentPlayerName">まだきめていない</strong></div>
     <label class="name-label" for="playerNameInput">あたらしい なまえ</label>
-    <input id="playerNameInput" type="text" maxlength="8" autocomplete="nickname" inputmode="text" aria-describedby="nameCount nameError">
+    <input id="playerNameInput" type="text" maxlength="8" autocomplete="nickname" inputmode="text" aria-describedby="namePrivacy nameCount nameError">
     <div id="nameCount" class="name-count">0 / 8もじ</div>
     <div id="nameError" class="name-error" role="alert"></div>
     <div class="name-actions">
