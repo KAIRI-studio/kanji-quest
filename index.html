@@ -180,7 +180,7 @@ header > div:nth-child(2) #score{font-size:30px;font-weight:900;letter-spacing:1
 /* --- consolidated cascade block --- */
 
 /* Smartphone battle layout: fit the complete question into one viewport as much as possible. */
-@media (max-width: 600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   #app{width:100%;max-width:520px;}
   header{height:54px;padding:6px 10px;font-size:13px;}
   header span{font-size:13px;}
@@ -219,7 +219,7 @@ header > div:nth-child(2) #score{font-size:30px;font-weight:900;letter-spacing:1
 
 /* --- consolidated cascade block --- */
 
-@media (max-width: 600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   html,body{width:100%;min-height:100%;overflow-x:hidden;}
   #app{width:100%;max-width:520px;min-height:100svh;box-sizing:border-box;}
 
@@ -363,7 +363,7 @@ body.title-open #app{background:#071521;box-shadow:none;}
 @keyframes titleMainIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
 @keyframes titleLogoArtIn{from{opacity:0;transform:translate(-50%,12px) scale(.98);}to{opacity:1;transform:translate(-50%,0) scale(1);}}
 
-@media(max-width:600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   .title-logo-art{top:20%;width:94%;max-height:42vh;}
   .title-start{top:62%;height:58px;width:72%;}
 }
@@ -439,7 +439,7 @@ body.title-open #app{background:#071521;box-shadow:none;}
 .title-start::before,.title-start::after{content:"";position:absolute;top:50%;width:18px;height:18px;transform:translateY(-50%) rotate(45deg);border:1px solid rgba(116,73,11,.45);background:rgba(255,244,165,.22);}
 .title-start::before{left:13px;}.title-start::after{right:13px;}
 .title-start:hover,.title-start:focus-visible{filter:brightness(1.06) !important;box-shadow:0 0 0 1px rgba(73,42,10,.9),0 5px 0 #4a2a12,0 0 28px rgba(255,216,61,.18),inset 0 1px 0 rgba(255,255,255,.95) !important;}
-@media(max-width:600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   .title-screen::after{inset:4% 4.5%;}
   .title-main::before{top:15%;letter-spacing:2px;}
   .title-main::after{top:21%;width:58%;}
@@ -460,7 +460,7 @@ body.title-open #app{background:#071521;box-shadow:none;}
 #game .field .enemy{left:2% !important;top:105px !important;width:48% !important;height:235px !important;bottom:auto !important;z-index:2 !important;position:absolute !important;display:flex !important;align-items:flex-end !important;justify-content:center !important;}
 #game .field .enemy img{width:220px !important;height:220px !important;max-width:220px !important;max-height:220px !important;object-fit:contain !important;}
 #game .field .combo{left:8% !important;top:325px !important;width:36% !important;text-align:center !important;z-index:6 !important;pointer-events:none !important;}
-@media(max-width:600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   #game .field .enemy{left:1% !important;top:38px !important;width:49% !important;height:215px !important;}
   #game .field .enemy img{width:150px !important;height:150px !important;max-width:150px !important;max-height:150px !important;}
   #game .field .combo{left:5% !important;top:205px !important;width:40% !important;font-size:23px !important;text-align:center !important;z-index:6 !important;pointer-events:none !important;}
@@ -550,7 +550,7 @@ body.title-open #app{background:#071521;box-shadow:none;}
   will-change:transform,opacity,filter;
 }
 
-@media (prefers-reduced-motion: reduce) {
+@media(prefers-reduced-motion: reduce) {
   #game .field .player img.cq-player-lunge,
   #game .field .enemy img.cq-enemy-lunge,
   #game .field .enemy img.cq-enemy-defeated {
@@ -898,7 +898,7 @@ body.is-transitioning{pointer-events:none;}
 @media(max-width:390px){.stage-sub-actions{gap:7px;margin-top:4px}.ranking-stage-button{margin-top:8px}.name-stage-button{padding:8px 18px;font-size:14px}.name-panel{padding:22px 15px 18px}.name-actions{grid-template-columns:1fr}.name-actions button{min-height:43px}}
 @media(prefers-reduced-motion:reduce){.ranking-stage-button,.name-stage-button{transition:none;}}
 
-@media(max-width:600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   #rankingScreen{
     top:54px;
     bottom:auto;
@@ -953,7 +953,7 @@ body.is-transitioning{pointer-events:none;}
 }
 
 /* Leave room for the list and exit button on short landscape screens. */
-@media(max-width:600px) and (max-height:450px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))) and (max-height:450px){
   #rankingScreen{padding:8px 8px max(8px,env(safe-area-inset-bottom));}
   #rankingScreen .ranking-panel{padding:18px 10px 8px;}
   #rankingScreen .ranking-title-wrap{margin-bottom:7px;}
@@ -1101,7 +1101,7 @@ body.is-transitioning{pointer-events:none;}
   box-shadow:0 0 0 1px #5a171c,0 4px 0 #360b10,0 0 16px rgba(255,70,70,.28),inset 0 2px 0 rgba(255,255,255,.35);
 }
 
-@media(max-width:600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   #game .field .enemybox{border-radius:7px;}
   #game .field .enemybox b{margin-bottom:3px;}
   #game .field .msg{border-radius:7px;box-shadow:0 0 0 1px rgba(75,39,10,.9),0 3px 0 rgba(3,8,12,.72),inset 0 1px 0 rgba(255,255,255,.15);}
@@ -1292,7 +1292,7 @@ body.is-transitioning{pointer-events:none;}
 #result .ranking-submit-status.is-error{color:#ffd0c9;}
 #result .record{text-shadow:0 2px 2px #000;}
 
-@media(max-width:600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   #select .card{border-radius:7px;}
   #select .card.sel{transform:none;box-shadow:0 0 0 1px #a85a16,0 3px 0 #3b1d10,0 0 12px rgba(255,216,61,.22);}
   #select .card .とくいわざ{font-size:9px;line-height:1.05;margin-top:2px;padding-top:3px;}
@@ -1344,7 +1344,7 @@ body.cq-battle-active #quitBattle{
   padding:0;
   border-radius:10px;
 }
-@media(max-width:600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   #audioToggle{top:6px;width:42px;height:42px;font-size:20px;}
   body.cq-battle-active #quitBattle{top:6px;right:6px;height:42px;}
   body.cq-battle-active header > div:nth-child(2){
@@ -1395,7 +1395,7 @@ body.cq-battle-active #quitBattle{
 #app.cq-fit-desktop #audioToggle{position:absolute;right:12px;}
 body.cq-battle-active #app.cq-fit-desktop #audioToggle{right:96px;}
 /* Preserve the mobile proportions on short viewports, including browser chrome. */
-@media (max-width:600px){
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){
   #app{--cq-mobile-height:max(650px,100dvh);}
   #stageSelect,#select,#result.screen{
     height:auto;
@@ -1413,6 +1413,7 @@ body.cq-battle-active #app.cq-fit-desktop #audioToggle{right:96px;}
     min-height:var(--cq-mobile-height);
     zoom:var(--cq-mobile-scale);
   }
+  #app.cq-fit-mobile #game.screen{min-height:calc(var(--cq-mobile-height) - 54px);}
   #app.cq-fit-mobile #titleScreen{
     height:var(--cq-mobile-height);
     min-height:var(--cq-mobile-height);
@@ -1423,6 +1424,11 @@ body.cq-battle-active #app.cq-fit-desktop #audioToggle{right:96px;}
 }
 /* Use native page layout for the character picker in mobile browsers. */
 #app.cq-stable-character-select{--cq-mobile-height:100svh;}
+@media ((pointer:coarse) and (orientation:landscape) and (max-height:600px)){
+  #app.cq-fit-mobile{--cq-mobile-height:650px;}
+  #app.cq-fit-mobile #rankingScreen{position:relative;inset:auto;width:100%;min-height:calc(var(--cq-mobile-height) - 54px);}
+}
+
 .cq-stable-character-select #select .title{font-size:clamp(18px,3.5svh,30px)!important;}
 .cq-stable-character-select #select h1{font-size:clamp(16px,3.1svh,26px)!important;}
 /* Keep taps and drags on the game controls from selecting page content. */
@@ -1440,7 +1446,7 @@ a.title-guide:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 #titleScreen .title-guide-context{font-size:11px;font-weight:500}
 #titleScreen .title-guide-label{text-decoration:underline;text-underline-offset:3px}
 #titleScreen .title-guide{text-decoration:none}
-@media(max-width:600px){#titleScreen .title-guide{top:calc(56% + 43px)}}
+@media((max-width:600px) or ((pointer:coarse) and (orientation:landscape) and (max-height:600px))){#titleScreen .title-guide{top:calc(56% + 43px)}}
 </style>
 <link rel="canonical" href="https://kairi-studio.github.io/kanji-quest/">
 </head><body class="title-open"><main id="app"><button id="audioToggle" type="button" aria-label="音をミュート" aria-pressed="false" title="音をミュート"><span aria-hidden="true">🔊</span></button><header style="display:none"><div class="player-id"><span class="player-icon" aria-hidden="true"></span><span id="headerPlayerName">なまえなし</span></div><div>スコア <span id="score">00000</span></div><button id="quitBattle" class="battle-back" type="button" style="display:none;">やめる</button></header>
@@ -1992,7 +1998,8 @@ $("app").addEventListener("dragstart",event=>{
   if(event.target instanceof HTMLImageElement)event.preventDefault();
 });
 
-const desktopLayout=window.matchMedia("(min-width: 601px)");
+const phoneLandscape=window.matchMedia("((pointer:coarse) and (orientation:landscape) and (max-height:600px))");
+const desktopLayout=window.matchMedia("(min-width: 601px) and (not ((pointer:coarse) and (orientation:landscape) and (max-height:600px)))");
 const standaloneLayout=window.matchMedia("(display-mode: standalone)");
 const desktopApp=$("app");
 const desktopHeader=desktopApp.querySelector("header");
@@ -2003,8 +2010,9 @@ const nameViewport=window.visualViewport;
 
 function fitNameViewport(){
   if(desktopScreen!==nameScreen||desktopLayout.matches)return;
-  const viewportTop=nameViewport?.offsetTop??0;
-  const viewportHeight=nameViewport?.height??document.documentElement.clientHeight;
+  const scale=phoneLandscape.matches?Number(desktopApp.style.getPropertyValue("--cq-mobile-scale"))||1:1;
+  const viewportTop=(nameViewport?.offsetTop??0)/scale;
+  const viewportHeight=(nameViewport?.height??document.documentElement.clientHeight)/scale;
   const top=Math.max(desktopHeader.offsetHeight,viewportTop);
   const height=Math.max(0,viewportHeight+viewportTop-top);
   nameScreen.style.setProperty("--cq-name-top",Math.round(top)+"px");
@@ -2014,12 +2022,12 @@ function fitNameViewport(){
 
 function fitGameViewport(){
   const useDesktop=desktopLayout.matches;
-  const stableCharacterSelect=desktopScreen.id==="select"&&!useDesktop&&
+  const stableCharacterSelect=desktopScreen.id==="select"&&!useDesktop&&!phoneLandscape.matches&&
     !standaloneLayout.matches&&navigator.standalone!==true;
   desktopApp.classList.toggle("cq-stable-character-select",stableCharacterSelect);
   const viewportHeight=document.documentElement.clientHeight;
   const plainMobileScreen=desktopScreen===nameScreen||desktopScreen.id==="rankingScreen";
-  const unscaledMobile=!useDesktop&&(stableCharacterSelect||plainMobileScreen);
+  const unscaledMobile=!useDesktop&&!phoneLandscape.matches&&(stableCharacterSelect||plainMobileScreen);
   const contentHeight=unscaledMobile?0:desktopHeader.offsetHeight+desktopScreen.offsetHeight;
   // Some screens already grow to fill the window at their normal size.
   // Only their overflowing content needs an additional reduction.
@@ -2029,7 +2037,7 @@ function fitGameViewport(){
   const mobileHeight=Math.max(650,viewportHeight,viewportSized?0:contentHeight);
   const mobileScale=useDesktop||unscaledMobile?1:viewportHeight/mobileHeight;
   if(mobileScale<1){
-    desktopApp.style.setProperty("--cq-mobile-width",document.documentElement.clientWidth+"px");
+    desktopApp.style.setProperty("--cq-mobile-width",(phoneLandscape.matches?390:document.documentElement.clientWidth)+"px");
     desktopApp.style.setProperty("--cq-mobile-scale",String(mobileScale));
   }else{
     desktopApp.style.removeProperty("--cq-mobile-width");
