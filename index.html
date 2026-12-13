@@ -2026,8 +2026,9 @@ function fitGameViewport(){
     !standaloneLayout.matches&&navigator.standalone!==true;
   desktopApp.classList.toggle("cq-stable-character-select",stableCharacterSelect);
   const viewportHeight=document.documentElement.clientHeight;
-  const plainMobileScreen=desktopScreen===nameScreen||desktopScreen.id==="rankingScreen";
-  const unscaledMobile=!useDesktop&&!phoneLandscape.matches&&(stableCharacterSelect||plainMobileScreen);
+  // Keep the name input at its native size, including on phones held sideways.
+  const unscaledMobile=!useDesktop&&(desktopScreen===nameScreen||
+    (!phoneLandscape.matches&&(stableCharacterSelect||desktopScreen.id==="rankingScreen")));
   const contentHeight=unscaledMobile?0:desktopHeader.offsetHeight+desktopScreen.offsetHeight;
   // Some screens already grow to fill the window at their normal size.
   // Only their overflowing content needs an additional reduction.
