@@ -6,6 +6,15 @@ service cloud.firestore {
       return request.auth != null;
     }
 
+    match /kairiGameSaves/{id} {
+      allow get: if signedIn() && id.matches('^[0-9a-f]{64}$');
+      allow create, update: if signedIn() && id.matches('^[0-9a-f]{64}$')
+        && request.resource.data.keys().hasOnly(['hash', 'iv', 'data'])
+        && request.resource.data.hash is string && request.resource.data.hash.matches('^[0-9a-f]{64}$')
+        && request.resource.data.iv is bytes && request.resource.data.iv.size() == 12
+        && request.resource.data.data is bytes && request.resource.data.data.size() <= 131072;
+    }
+
     function validBoard(boardId) {
       return boardId.matches('^[0-9]{4}-(0[1-9]|1[0-2])-grade-[1-6]$');
     }
@@ -179,6 +188,28 @@ service cloud.firestore {
           || request.resource.data.diff(resource.data).affectedKeys().hasOnly(['name', 'updatedAt'])
         );
       allow delete: if false;
+    }
+
+    match /prefectureBoards/{board}/entries/{uid} {
+      function validPrefectureBoard() {
+        return board.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(ten|all)$');
+      }
+      function validPrefectureResult() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['name', 'correct', 'ms', 'value', 'updatedAt'])
+          && d.name is string && d.name.size() >= 1 && d.name.size() <= 8
+          && d.correct is int && d.correct >= 0
+          && d.correct <= (board.matches('.*-ten$') ? 10 : 47)
+          && d.ms is int && d.ms >= 0 && d.ms < 1000000000
+          && d.value == d.correct * 1000000000 - d.ms
+          && d.updatedAt == request.time;
+      }
+      allow read: if signedIn() && validPrefectureBoard();
+      allow create: if signedIn() && request.auth.uid == uid
+        && validPrefectureBoard() && validPrefectureResult();
+      allow update: if signedIn() && request.auth.uid == uid
+        && validPrefectureBoard() && validPrefectureResult()
+        && request.resource.data.value > resource.data.value;
     }
 
   }
