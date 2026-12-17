@@ -67,7 +67,9 @@ service cloud.firestore {
     }
 
     match /rankings/{boardId}/entries/{entryId} {
-      allow read: if signedIn() && validBoard(boardId);
+      allow get: if signedIn() && validBoard(boardId);
+      allow list: if signedIn() && validBoard(boardId)
+        && request.query.limit != null && request.query.limit <= 100;
 
       allow create: if signedIn()
         && validBoard(boardId)
@@ -123,7 +125,9 @@ service cloud.firestore {
     }
 
     match /kitchenRankings/{boardId}/entries/{entryId} {
-      allow read: if signedIn() && validKitchenBoard(boardId);
+      allow get: if signedIn() && validKitchenBoard(boardId);
+      allow list: if signedIn() && validKitchenBoard(boardId)
+        && request.query.limit != null && request.query.limit <= 100;
       allow create: if signedIn() && validKitchenBoard(boardId)
         && entryId == request.auth.uid && request.resource.data.uid == request.auth.uid
         && validKitchenEntry(request.resource.data)
@@ -171,7 +175,9 @@ service cloud.firestore {
     }
 
     match /kitchenRankings2Min/{boardId}/entries/{entryId} {
-      allow read: if signedIn() && validShortKitchenBoard(boardId);
+      allow get: if signedIn() && validShortKitchenBoard(boardId);
+      allow list: if signedIn() && validShortKitchenBoard(boardId)
+        && request.query.limit != null && request.query.limit <= 50;
       allow create: if signedIn() && validShortKitchenBoard(boardId)
         && entryId == request.auth.uid && request.resource.data.uid == request.auth.uid
         && validShortKitchenEntry(request.resource.data)
@@ -204,7 +210,9 @@ service cloud.firestore {
           && d.value == d.correct * 1000000000 - d.ms
           && d.updatedAt == request.time;
       }
-      allow read: if signedIn() && validPrefectureBoard();
+      allow get: if signedIn() && validPrefectureBoard();
+      allow list: if signedIn() && validPrefectureBoard()
+        && request.query.limit != null && request.query.limit <= 50;
       allow create: if signedIn() && request.auth.uid == uid
         && validPrefectureBoard() && validPrefectureResult();
       allow update: if signedIn() && request.auth.uid == uid
